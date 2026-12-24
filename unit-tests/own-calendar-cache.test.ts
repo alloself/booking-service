@@ -36,13 +36,19 @@ const OwnerPage = defineComponent({
 
 describe('свой календарь', () => {
     it('не теряется, если чтение началось раньше создания, а ответило позже', async () => {
-        const earlyRead = Promise.withResolvers<{ data: TOwnCalendar }>()
-        vi.spyOn(httpClient, 'get').mockReturnValue(earlyRead.promise)
+        const lateAnswers: (() => void)[] = []
+        vi.spyOn(httpClient, 'get').mockImplementation(
+            () =>
+                new Promise<{ data: TOwnCalendar }>((resolve) => {
+                    lateAnswers.push(() => resolve({ data: { calendar: null } }))
+                }),
+        )
         vi.spyOn(httpClient, 'post').mockResolvedValue({ data: created })
         const wrapper = mount(OwnerPage, { global: { plugins: [createPinia(), PiniaColada] } })
 
         await wrapper.vm.openCalendar()
-        earlyRead.resolve({ data: { calendar: null } })
+        expect(lateAnswers).toHaveLength(1)
+        lateAnswers.forEach((answer) => answer())
         await flushPromises()
 
         expect(wrapper.text()).toBe('Барбершоп')
