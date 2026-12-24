@@ -1,0 +1,13 @@
+/public
+/storage
+/vendor
+/node_modules
+/bootstrap/cache
+/resources/spa/shared/ui
+/playwright-report
+/test-results
+composer.json
+composer.lock
+pnpm-lock.yaml
+*.blade.php
+*.md

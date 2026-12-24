@@ -1,0 +1,108 @@
+deptrac:
+  paths:
+    - ./app
+  layers:
+    - name: Framework
+      collectors:
+        - { type: classLike, value: '^(Illuminate|Symfony|Laravel)\\.*' }
+
+    - name: SharedKernelDomain
+      collectors:
+        - { type: directory, value: app/Domains/SharedKernel/Domain/.* }
+    - name: SharedKernelApplication
+      collectors:
+        - { type: directory, value: app/Domains/SharedKernel/Application/.* }
+    - name: SharedKernelInfrastructure
+      collectors:
+        - { type: directory, value: app/Domains/SharedKernel/Infrastructure/.* }
+
+    - name: IdentityDomain
+      collectors:
+        - { type: directory, value: app/Domains/Identity/Domain/.* }
+    - name: IdentityContract
+      collectors:
+        - { type: directory, value: app/Domains/Identity/Application/Contract/.* }
+    - name: IdentityApplication
+      collectors:
+        - type: bool
+          must:
+            - { type: directory, value: app/Domains/Identity/Application/.* }
+          must_not:
+            - { type: directory, value: app/Domains/Identity/Application/Contract/.* }
+    - name: IdentityInfrastructure
+      collectors:
+        - { type: directory, value: app/Domains/Identity/Infrastructure/.* }
+
+    - name: SchedulingDomain
+      collectors:
+        - { type: directory, value: app/Domains/Scheduling/Domain/.* }
+    - name: SchedulingContract
+      collectors:
+        - { type: directory, value: app/Domains/Scheduling/Application/Contract/.* }
+    - name: SchedulingApplication
+      collectors:
+        - type: bool
+          must:
+            - { type: directory, value: app/Domains/Scheduling/Application/.* }
+          must_not:
+            - { type: directory, value: app/Domains/Scheduling/Application/Contract/.* }
+    - name: SchedulingInfrastructure
+      collectors:
+        - { type: directory, value: app/Domains/Scheduling/Infrastructure/.* }
+
+    - name: IntegrationDomain
+      collectors:
+        - { type: directory, value: app/Domains/Integration/Domain/.* }
+    - name: IntegrationApplication
+      collectors:
+        - { type: directory, value: app/Domains/Integration/Application/.* }
+    - name: IntegrationInfrastructure
+      collectors:
+        - { type: directory, value: app/Domains/Integration/Infrastructure/.* }
+
+  ruleset:
+    Framework: ~
+    SharedKernelDomain: ~
+    SharedKernelApplication: [SharedKernelDomain]
+    SharedKernelInfrastructure: [SharedKernelDomain, SharedKernelApplication, Framework]
+
+    IdentityDomain: [SharedKernelDomain]
+    IdentityContract: [SharedKernelDomain]
+    IdentityApplication: [IdentityDomain, IdentityContract, SharedKernelDomain, SharedKernelApplication]
+    IdentityInfrastructure:
+      - IdentityDomain
+      - IdentityContract
+      - IdentityApplication
+      - SharedKernelDomain
+      - SharedKernelApplication
+      - SharedKernelInfrastructure
+      - Framework
+
+    SchedulingDomain: [SharedKernelDomain]
+    SchedulingContract: [SharedKernelDomain]
+    SchedulingApplication:
+      - SchedulingDomain
+      - SchedulingContract
+      - IdentityContract
+      - SharedKernelDomain
+      - SharedKernelApplication
+    SchedulingInfrastructure:
+      - SchedulingDomain
+      - SchedulingContract
+      - SchedulingApplication
+      - IdentityContract
+      - SharedKernelDomain
+      - SharedKernelApplication
+      - SharedKernelInfrastructure
+      - Framework
+
+    IntegrationDomain: [SharedKernelDomain]
+    IntegrationApplication: [IntegrationDomain, SchedulingContract, SharedKernelDomain, SharedKernelApplication]
+    IntegrationInfrastructure:
+      - IntegrationDomain
+      - IntegrationApplication
+      - SchedulingContract
+      - SharedKernelDomain
+      - SharedKernelApplication
+      - SharedKernelInfrastructure
+      - Framework

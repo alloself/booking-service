@@ -1,0 +1,148 @@
+name: booking-service
+
+x-app-environment: &app-environment
+  APP_NAME: Booking
+  APP_ENV: production
+  APP_DEBUG: 'false'
+  APP_KEY: ${APP_KEY:-}
+  APP_URL: http://localhost:${APP_PORT:-8000}
+  APP_LOCALE: ru
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: pgsql
+  DB_HOST: postgres
+  DB_PORT: 5432
+  DB_DATABASE: booking
+  DB_USERNAME: booking
+  DB_PASSWORD: ${DB_PASSWORD:-booking}
+  SESSION_DRIVER: database
+  SESSION_COOKIE: booking_session
+  CACHE_STORE: database
+  QUEUE_CONNECTION: database
+  VERIFICATION_TEST_CODE: ${VERIFICATION_TEST_CODE:-0000}
+  WEBHOOK_URL: ${WEBHOOK_URL:-http://crm:8001/webhooks}
+  WEBHOOK_SECRET: ${WEBHOOK_SECRET:-demo-webhook-secret}
+
+services:
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - '${APP_PORT:-8000}:80'
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1/up']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      app:
+        condition: service_healthy
+
+  app:
+    image: booking-service-app
+    build:
+      context: .
+      target: app
+    environment:
+      <<: *app-environment
+      PREPARE_DATABASE: 'true'
+      DEMO_DATA: ${DEMO_DATA:-true}
+    volumes:
+      - app-key:/var/lib/booking
+    healthcheck:
+      test: ['CMD', 'php', '-r', "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  queue:
+    image: booking-service-app
+    pull_policy: never
+    command: ['php', 'artisan', 'queue:work', '--sleep=1', '--max-time=3600']
+    restart: unless-stopped
+    environment: *app-environment
+    volumes:
+      - app-key:/var/lib/booking
+    depends_on:
+      app:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: booking
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-booking}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U booking -d booking']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  crm:
+    build:
+      context: .
+      target: crm
+    environment:
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-demo-webhook-secret}
+    ports:
+      - '${CRM_PORT:-8001}:8001'
+
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    environment:
+      DB_HOST: postgres-test
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+
+  tests-frontend:
+    profiles: [test]
+    build:
+      context: .
+      target: frontend-test
+
+  e2e:
+    profiles: [e2e]
+    build:
+      context: .
+      target: e2e
+    init: true
+    ipc: host
+    environment:
+      BASE_URL: http://web
+      CRM_URL: http://crm:8001
+    depends_on:
+      web:
+        condition: service_healthy
+      crm:
+        condition: service_started
+      queue:
+        condition: service_started
+
+  postgres-test:
+    profiles: [test]
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: booking_test
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U booking -d booking_test']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres-data:
+  app-key:

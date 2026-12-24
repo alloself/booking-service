@@ -1,0 +1,119 @@
+{
+    "app": {
+        "title": "Online booking",
+        "mainMenu": "Main menu",
+        "switchLanguage": "Переключить на русский"
+    },
+    "nav": {
+        "myBookings": "My bookings",
+        "mySchedule": "My schedule",
+        "createCalendar": "Create a calendar",
+        "register": "Sign up",
+        "login": "Sign in",
+        "logout": "Sign out"
+    },
+    "home": {
+        "title": "Let clients book by link",
+        "lead": "Set your working days and hours, get a calendar link and send it to your clients. They will pick the time themselves.",
+        "login": "Sign in with a phone number"
+    },
+    "login": {
+        "title": "Sign in",
+        "noAccount": "No account?",
+        "register": "Create an account"
+    },
+    "register": {
+        "title": "Sign up",
+        "lead": "Enter your name and phone. Then choose working hours and get a link for clients.",
+        "newCalendarTitle": "New calendar",
+        "newCalendarLead": "Next you only need to choose working hours, and the link for clients is ready.",
+        "businessName": "Business name",
+        "businessNameHint": "Optional. Without it clients will see your name.",
+        "submit": "Create an account",
+        "hasAccount": "Already have an account?",
+        "login": "Sign in"
+    },
+    "identity": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "phone": "Phone",
+        "remember": "Remember me",
+        "getCode": "Get a code",
+        "code": "Code from the text message to {phone}",
+        "changeDetails": "Change details",
+        "errors": {
+            "phone": "Check the phone number",
+            "firstName": "Enter the first name",
+            "lastName": "Enter the last name",
+            "tooLong": "80 characters at most"
+        }
+    },
+    "schedule": {
+        "linkTitle": "Link for clients",
+        "copyLink": "Copy the link",
+        "copied": "Copied",
+        "format": "Booking format",
+        "individual": "Individual",
+        "individualHint": "One client can book each time.",
+        "group": "Group",
+        "groupHint": "Several clients can book the same time.",
+        "capacity": "Maximum participants",
+        "workingTime": "Working hours",
+        "workingTimeHint": "Each booking lasts 60 minutes. Time zone: {timezone}.",
+        "dayOff": "Day off",
+        "from": "{day}, start",
+        "to": "{day}, end",
+        "removeInterval": "{day}: remove the interval",
+        "addBreak": "Add a break",
+        "copyToWorkingDays": "Copy to all working days",
+        "save": "Save the schedule",
+        "saveAndPublish": "Save and get the link",
+        "saved": "Schedule saved",
+        "conflictTitle": "Some bookings are outside the new schedule",
+        "conflictText": "Bookings affected: {count}. They stay valid, and new clients will book by the new schedule.",
+        "conflictConfirm": "Save",
+        "conflictCancel": "Go back"
+    },
+    "booking": {
+        "individual": "individual",
+        "group": "group of up to {capacity}",
+        "details": "{format}, 60 minutes",
+        "detailsWithOwner": "{owner}, {details}",
+        "timezone": "Time: {timezone}",
+        "date": "Date",
+        "time": "Time",
+        "free": "free",
+        "full": "full",
+        "places": "no places | {count} place | {count} places",
+        "noSlots": "No free time yet. Please check back later.",
+        "notFound": "Calendar not found. Check the link.",
+        "loading": "Loading the schedule",
+        "client": "Booking for: {client}",
+        "submit": "Book",
+        "doneTitle": "You are booked",
+        "bookAnother": "Book another time"
+    },
+    "myBookings": {
+        "title": "My bookings",
+        "loading": "Loading bookings",
+        "empty": "No bookings yet. Open the calendar link you were sent.",
+        "upcoming": "Upcoming",
+        "past": "Past and canceled",
+        "canceled": "Canceled",
+        "finished": "Finished",
+        "cancel": "Cancel",
+        "cancelTitle": "Cancel the booking?",
+        "cancelConfirm": "Cancel the booking",
+        "cancelKeep": "Keep it",
+        "canceledToast": "Booking canceled"
+    },
+    "notFound": {
+        "title": "Page not found",
+        "home": "Go to the home page"
+    },
+    "errors": {
+        "tooManyRequests": "Too many requests. Wait a minute.",
+        "unknown": "The request failed. Please try again.",
+        "sessionExpired": "Your session has ended. Confirm your phone again."
+    }
+}
