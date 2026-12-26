@@ -1,0 +1,11 @@
+SetEnv WEBHOOK_SECRET "значение WEBHOOK_SECRET из .env"
+SetEnv CRM_STORAGE "/полный/путь/к/app/storage/app/private/crm-events.json"
+
+DirectoryIndex index.php
+
+AuthType Basic
+AuthName "CRM"
+AuthUserFile "/полный/путь/к/crm.htpasswd"
+<LimitExcept POST>
+    Require valid-user
+</LimitExcept>

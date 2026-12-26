@@ -65,7 +65,7 @@ docker compose up --build
 4. Направьте корень сайта на `app/public`.
 5. Добавьте в cron раз в минуту `php8.5 app/artisan queue:work --stop-when-empty --max-time=50`: он отправляет вебхуки.
 
-Имитация CRM лежит в `public/crm`. Секрет подписи и пароль на просмотр задаются в `public/crm/.htaccess`.
+Имитация CRM лежит в `public/crm`. Секрет подписи и пароль на просмотр задаются в `public/crm/.htaccess`, образец в `crm/.htaccess.example`.
 
 ## Устройство
 
