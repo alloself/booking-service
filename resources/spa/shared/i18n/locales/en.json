@@ -2,7 +2,8 @@
     "app": {
         "title": "Online booking",
         "mainMenu": "Main menu",
-        "switchLanguage": "Переключить на русский"
+        "switchLanguage": "Переключить на русский",
+        "demoNotice": "This is a demo. Do not enter real names or phone numbers."
     },
     "nav": {
         "myBookings": "My bookings",

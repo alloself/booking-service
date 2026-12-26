@@ -55,7 +55,8 @@ function attemptInParallel(Calendar $calendar, int $clientsCount): array
 }
 
 afterEach(function (): void {
-    DB::statement('truncate users, jobs restart identity cascade');
+    DB::table('users')->delete();
+    DB::table('jobs')->delete();
 });
 
 it('не превышает лимит, когда клиенты записываются одновременно', function (int $capacity): void {

@@ -1,7 +1,7 @@
 FROM php:8.5.13-fpm-alpine AS php-base
 RUN apk add --no-cache libpq \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS libpq-dev \
-    && docker-php-ext-install -j2 pdo_pgsql pcntl \
+    && docker-php-ext-install -j2 pdo_pgsql pdo_mysql pcntl \
     && apk del .build-deps
 WORKDIR /app
 
@@ -63,11 +63,20 @@ COPY docker/caddy/Caddyfile /etc/caddy/Caddyfile
 COPY public /app/public
 COPY --from=frontend /app/public/build /app/public/build
 
-FROM node:26-alpine AS crm
+FROM php:8.5.13-cli-alpine AS crm
 WORKDIR /crm
 COPY crm .
-USER node
-CMD ["node", "server.mjs"]
+USER www-data
+CMD ["php", "-S", "0.0.0.0:8001", "index.php"]
+
+FROM app AS release-files
+USER root
+RUN mkdir /release \
+    && cp -r app artisan bootstrap config database lang public resources routes storage vendor composer.json /release/ \
+    && cp -r crm /release/public/crm
+
+FROM scratch AS release
+COPY --from=release-files /release /
 
 FROM php-base AS test
 COPY . .

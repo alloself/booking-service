@@ -39,7 +39,7 @@ return new class extends Migration
         });
 
         DB::statement('alter table schedule_intervals add constraint schedule_intervals_weekday check (weekday between 1 and 7)');
-        DB::statement("alter table schedule_intervals add constraint schedule_intervals_fits_slot check (ends_at - starts_at >= interval '60 minutes')");
+        DB::statement('alter table schedule_intervals add constraint schedule_intervals_order check (starts_at < ends_at)');
     }
 
     public function down(): void

@@ -1,5 +1,8 @@
 <template>
     <div class="mx-auto flex min-h-svh max-w-3xl flex-col px-4 pb-12">
+        <p v-if="isPublicDemo" class="mt-3 rounded-md bg-muted px-3 py-2 text-center text-sm text-muted-foreground">
+            {{ t('app.demoNotice') }}
+        </p>
         <header class="mb-8 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b py-3">
             <RouterLink class="flex items-center gap-2 font-semibold" :to="{ name: routeNames.home }">
                 <CalendarCheck class="size-5 text-primary" />
@@ -63,6 +66,8 @@ import { routeNames } from '@/router/routes'
 import { getErrorMessage } from '@/shared/http/apiErrors'
 import { setLocale } from '@/shared/i18n/i18n'
 import { Button } from '@/shared/ui/button'
+
+const isPublicDemo = 'publicDemo' in document.documentElement.dataset
 
 const { t, locale } = useI18n()
 const router = useRouter()

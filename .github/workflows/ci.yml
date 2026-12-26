@@ -1,9 +1,6 @@
 name: CI
 
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: push
 
 permissions:
   contents: read
@@ -11,9 +8,13 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [tests, tests-mysql]
     steps:
       - uses: actions/checkout@v5
-      - run: docker compose --profile test run --rm --build tests
+      - run: docker compose --profile test run --rm --build ${{ matrix.suite }}
 
   frontend:
     runs-on: ubuntu-latest
@@ -29,3 +30,14 @@ jobs:
       - run: docker compose --profile e2e run --rm --build e2e
       - if: failure()
         run: docker compose logs --no-color
+
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --target release --output type=tar,dest=release.tar .
+      - uses: actions/upload-artifact@v5
+        with:
+          name: release
+          path: release.tar
+          retention-days: 7

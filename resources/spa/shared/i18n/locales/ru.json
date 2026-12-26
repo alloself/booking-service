@@ -2,7 +2,8 @@
     "app": {
         "title": "Онлайн-запись",
         "mainMenu": "Основное меню",
-        "switchLanguage": "Switch to English"
+        "switchLanguage": "Switch to English",
+        "demoNotice": "Это демо-стенд. Не вводите настоящие имена и телефоны."
     },
     "nav": {
         "myBookings": "Мои записи",
