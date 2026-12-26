@@ -4,6 +4,8 @@
 
 Laravel 13, Vue 3, PostgreSQL 18 или MySQL 5.7+, Caddy, Docker Compose. Интерфейс на shadcn-vue и Tailwind 4, на русском и английском.
 
+Демо: https://temp.bustion.ru, код для входа `0000`. Не вводите настоящие имена и телефоны.
+
 ## Запуск
 
 Нужен только Docker с Compose.
@@ -63,7 +65,7 @@ docker compose up --build
 2. Скачайте `release.tar` из последнего запуска GitHub Actions.
 3. Выполните `scripts/deploy-hosting.sh user@host папка-сайта release.tar`. При первом запуске он попросит заполнить `.env` по образцу `.env.hosting.example`.
 4. Направьте корень сайта на `app/public`.
-5. Добавьте в cron раз в минуту `php8.5 app/artisan queue:work --stop-when-empty --max-time=50`: он отправляет вебхуки.
+5. Добавьте в cron раз в минуту `/usr/local/bin/php8.5 ~/папка-сайта/app/artisan queue:work --stop-when-empty --max-time=50`: он отправляет вебхуки. Путь к PHP нужен полный, короткого имени cron обычно не знает.
 
 Имитация CRM лежит в `public/crm`. Секрет подписи и пароль на просмотр задаются в `public/crm/.htaccess`, образец в `crm/.htaccess.example`.
 
